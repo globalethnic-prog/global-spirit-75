@@ -1,0 +1,8 @@
+{
+  "name": "Global Spirit 75 — Ρετρό Online Ραδιόφωνο",
+  "description": "Ρετρό διαδικτυακός δέκτης ραδιοφώνου με ζωντανή ακρόαση σταθμών από όλο τον κόσμο, προβολή τραγουδιού, ηχογράφηση εκπομπών, κατηγοριοποιημένα αγαπημένα και έξυπνη αναζήτηση AI.",
+  "requestFramePermissions": ["microphone"],
+  "majorCapabilities": [
+    "MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"
+  ]
+}

@@ -1,0 +1,17 @@
+{
+  "name": "Global Spirit 75 — Retro Online Radio",
+  "short_name": "Global Spirit 75",
+  "description": "Live worldwide online radio receiver with background playback, AI guide, and smart per-song switching.",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#16110e",
+  "theme_color": "#16110e",
+  "orientation": "any",
+  "icons": [
+    {
+      "src": "/favicon.ico",
+      "sizes": "64x64 32x32 24x24 16x16",
+      "type": "image/x-icon"
+    }
+  ]
+}

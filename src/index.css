@@ -1,0 +1,426 @@
+@import "tailwindcss";
+
+@theme {
+  --font-display: "Oswald", "Manrope", sans-serif;
+  --font-sans: "Manrope", system-ui, -apple-system, sans-serif;
+  --font-mono: "IBM Plex Mono", ui-monospace, SFMono-Regular, monospace;
+}
+
+/* Skin 1: Ρετρό 70s (Walnut & Amber Hi-Fi) — Default */
+:root,
+[data-skin="walnut"] {
+  --canvas: #16110e;
+  --canvas-elevated: #211a15;
+  --surface: #28201a;
+  --surface-hover: #332820;
+  --surface-sunk: #120d0a;
+  --faceplate: #221c18;
+  --dial-bg: #1a1209;
+  --dial-glow: rgba(245, 166, 35, 0.16);
+  --border: rgba(243, 234, 216, 0.12);
+  --border-strong: rgba(243, 234, 216, 0.22);
+  --ink: #f4ecdd;
+  --ink-muted: #b7a892;
+  --ink-subtle: #8b7b66;
+  --accent: #f0a42a;
+  --accent-strong: #ffbe4f;
+  --accent-ink: #1a1208;
+  --needle: #e44b36;
+  --stereo: #3ec487;
+  --record: #ef4444;
+  --vu-bg: #f6e1ad;
+  --vu-ink: #271a0c;
+  --vu-danger: #c72e1e;
+  --knob-a: #44372d;
+  --knob-b: #1e1712;
+  --shadow-chassis: 0 20px 50px rgba(0, 0, 0, 0.55);
+}
+
+/* Skin 2: Νυχτερινό Στούντιο (Midnight Broadcast Console) */
+[data-skin="studio"] {
+  --canvas: #0b101b;
+  --canvas-elevated: #121a2a;
+  --surface: #172133;
+  --surface-hover: #1f2d45;
+  --surface-sunk: #080c15;
+  --faceplate: #131b2b;
+  --dial-bg: #070d18;
+  --dial-glow: rgba(45, 212, 191, 0.14);
+  --border: rgba(226, 232, 240, 0.12);
+  --border-strong: rgba(226, 232, 240, 0.22);
+  --ink: #eef3f9;
+  --ink-muted: #9eb0c9;
+  --ink-subtle: #6e829e;
+  --accent: #2dd4bf;
+  --accent-strong: #5eead4;
+  --accent-ink: #071918;
+  --needle: #fb923c;
+  --stereo: #34d399;
+  --record: #f43f5e;
+  --vu-bg: #10202e;
+  --vu-ink: #cdebe6;
+  --vu-danger: #fb7185;
+  --knob-a: #334155;
+  --knob-b: #0f172a;
+  --shadow-chassis: 0 20px 50px rgba(0, 0, 0, 0.6);
+}
+
+/* Skin 3: Κρεμ 50s (Vintage Ivory & Mint Tabletop) */
+[data-skin="mint"] {
+  --canvas: #ede7d9;
+  --canvas-elevated: #f6f2e8;
+  --surface: #faf7f0;
+  --surface-hover: #e5dece;
+  --surface-sunk: #ded6c4;
+  --faceplate: #f2ecdf;
+  --dial-bg: #1f2b27;
+  --dial-glow: rgba(217, 164, 65, 0.22);
+  --border: rgba(35, 29, 23, 0.14);
+  --border-strong: rgba(35, 29, 23, 0.26);
+  --ink: #221c16;
+  --ink-muted: #5b5044;
+  --ink-subtle: #7e7161;
+  --accent: #23685a;
+  --accent-strong: #1a5347;
+  --accent-ink: #f7f4ec;
+  --needle: #c83e2b;
+  --stereo: #1e7f54;
+  --record: #c92a2a;
+  --vu-bg: #f4ebd2;
+  --vu-ink: #272018;
+  --vu-danger: #b91c1c;
+  --knob-a: #dcd3bf;
+  --knob-b: #a89c84;
+  --shadow-chassis: 0 18px 40px rgba(34, 28, 22, 0.14);
+}
+
+/* Skin 4: Βουργουνδία 75 (Velvet Oxblood & Champagne Gold) */
+[data-skin="burgundy"] {
+  --canvas: #1a0d11;
+  --canvas-elevated: #261419;
+  --surface: #311a20;
+  --surface-hover: #3e222a;
+  --surface-sunk: #13090c;
+  --faceplate: #2b151c;
+  --dial-bg: #170a0e;
+  --dial-glow: rgba(232, 185, 102, 0.2);
+  --border: rgba(248, 232, 206, 0.13);
+  --border-strong: rgba(248, 232, 206, 0.24);
+  --ink: #f7ebdc;
+  --ink-muted: #c9adb2;
+  --ink-subtle: #997980;
+  --accent: #e4b45e;
+  --accent-strong: #f4cd83;
+  --accent-ink: #1e0d12;
+  --needle: #f05d4e;
+  --stereo: #4ade9a;
+  --record: #f43f5e;
+  --vu-bg: #f6e4bc;
+  --vu-ink: #2c1418;
+  --vu-danger: #c02838;
+  --knob-a: #4f2a35;
+  --knob-b: #211015;
+  --shadow-chassis: 0 20px 50px rgba(0, 0, 0, 0.58);
+}
+
+/* Skin 5: Στρατιωτικό SW (Vintage Shortwave Field Receiver) */
+[data-skin="olive"] {
+  --canvas: #121712;
+  --canvas-elevated: #1a211a;
+  --surface: #212a21;
+  --surface-hover: #2b362b;
+  --surface-sunk: #0d110d;
+  --faceplate: #1c241c;
+  --dial-bg: #0c120b;
+  --dial-glow: rgba(163, 217, 119, 0.18);
+  --border: rgba(226, 232, 208, 0.13);
+  --border-strong: rgba(226, 232, 208, 0.24);
+  --ink: #e9eedd;
+  --ink-muted: #a7b49a;
+  --ink-subtle: #76846a;
+  --accent: #d4a64a;
+  --accent-strong: #ecc46f;
+  --accent-ink: #151910;
+  --needle: #e95a3c;
+  --stereo: #9be06c;
+  --record: #ef4444;
+  --vu-bg: #d9e6bd;
+  --vu-ink: #1f2a19;
+  --vu-danger: #c43624;
+  --knob-a: #3b4738;
+  --knob-b: #191f17;
+  --shadow-chassis: 0 20px 50px rgba(0, 0, 0, 0.56);
+}
+
+/* Skin 6: Χαλκός Hi-Fi (Volcanic Slate & Hammered Copper) */
+[data-skin="copper"] {
+  --canvas: #141416;
+  --canvas-elevated: #1d1d21;
+  --surface: #252429;
+  --surface-hover: #302e34;
+  --surface-sunk: #0e0e10;
+  --faceplate: #1f1e22;
+  --dial-bg: #121011;
+  --dial-glow: rgba(217, 119, 75, 0.2);
+  --border: rgba(242, 228, 218, 0.12);
+  --border-strong: rgba(242, 228, 218, 0.22);
+  --ink: #f2ece6;
+  --ink-muted: #b5a9a2;
+  --ink-subtle: #857972;
+  --accent: #dc8252;
+  --accent-strong: #ef9c70;
+  --accent-ink: #1a0f0a;
+  --needle: #f87171;
+  --stereo: #58c99a;
+  --record: #ef4444;
+  --vu-bg: #f4dcc8;
+  --vu-ink: #291811;
+  --vu-danger: #c83328;
+  --knob-a: #443d39;
+  --knob-b: #1c1917;
+  --shadow-chassis: 0 20px 50px rgba(0, 0, 0, 0.6);
+}
+
+/* Skin 7: Sunset 75 (Warm Sand & Burnt Orange Portable Radio) */
+[data-skin="sunburst"] {
+  --canvas: #efe1c9;
+  --canvas-elevated: #f8efe0;
+  --surface: #fbf5ea;
+  --surface-hover: #e7d5b7;
+  --surface-sunk: #e1cfb2;
+  --faceplate: #f4e6cf;
+  --dial-bg: #2a1d15;
+  --dial-glow: rgba(235, 130, 52, 0.24);
+  --border: rgba(45, 29, 19, 0.14);
+  --border-strong: rgba(45, 29, 19, 0.26);
+  --ink: #2b1b12;
+  --ink-muted: #664935;
+  --ink-subtle: #8a6a53;
+  --accent: #c9581e;
+  --accent-strong: #ad4613;
+  --accent-ink: #fff8f1;
+  --needle: #d62d20;
+  --stereo: #1e7f54;
+  --record: #b91c1c;
+  --vu-bg: #f6e6c4;
+  --vu-ink: #2f1d11;
+  --vu-danger: #b91c1c;
+  --knob-a: #e0ccb0;
+  --knob-b: #ae9270;
+  --shadow-chassis: 0 18px 40px rgba(45, 29, 19, 0.16);
+}
+
+html,
+body {
+  background-color: var(--canvas);
+  color: var(--ink);
+  font-family: var(--font-sans);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  transition: background-color 220ms cubic-bezier(0.16, 1, 0.3, 1),
+    color 220ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+/* Tactile brushed metal sheen for the receiver faceplate */
+.brushed-metal {
+  background-image:
+    repeating-linear-gradient(
+      90deg,
+      rgba(255, 255, 255, 0.015) 0px,
+      rgba(255, 255, 255, 0.015) 1px,
+      transparent 1px,
+      transparent 3px
+    ),
+    linear-gradient(180deg, rgba(255, 255, 255, 0.04) 0%, rgba(0, 0, 0, 0.08) 100%);
+}
+
+[data-skin="mint"] .brushed-metal,
+[data-skin="sunburst"] .brushed-metal {
+  background-image:
+    repeating-linear-gradient(
+      90deg,
+      rgba(35, 29, 23, 0.012) 0px,
+      rgba(35, 29, 23, 0.012) 1px,
+      transparent 1px,
+      transparent 3px
+    ),
+    linear-gradient(180deg, rgba(255, 255, 255, 0.5) 0%, rgba(35, 29, 23, 0.03) 100%);
+}
+
+.dial-window {
+  background-color: var(--dial-bg);
+  background-image:
+    radial-gradient(ellipse at 50% 100%, var(--dial-glow), transparent 72%),
+    linear-gradient(180deg, rgba(0, 0, 0, 0.35) 0%, rgba(0, 0, 0, 0) 24%, rgba(0, 0, 0, 0.25) 100%);
+  box-shadow: inset 0 4px 14px rgba(0, 0, 0, 0.55), inset 0 -1px 0 rgba(255, 255, 255, 0.08);
+}
+
+.vu-glass {
+  background-color: var(--vu-bg);
+  background-image: radial-gradient(ellipse at 50% 90%, rgba(255, 210, 120, 0.38), transparent 70%);
+  box-shadow: inset 0 3px 10px rgba(0, 0, 0, 0.32), inset 0 -1px 0 rgba(255, 255, 255, 0.25);
+}
+
+[data-skin="studio"] .vu-glass {
+  background-image: radial-gradient(ellipse at 50% 90%, rgba(45, 212, 191, 0.16), transparent 70%);
+}
+
+.vinyl-spin {
+  animation: vinylSpin 14s linear infinite;
+}
+
+.tape-spin {
+  animation: vinylSpin 3.4s linear infinite;
+}
+
+@keyframes vinylSpin {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+/* Custom sleek range slider for EQ & volume */
+input[type="range"].retro-range {
+  -webkit-appearance: none;
+  appearance: none;
+  background: transparent;
+  cursor: pointer;
+}
+
+input[type="range"].retro-range::-webkit-slider-runnable-track {
+  height: 4px;
+  border-radius: 999px;
+  background: var(--border-strong);
+}
+
+input[type="range"].retro-range::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 14px;
+  height: 14px;
+  margin-top: -5px;
+  border-radius: 999px;
+  background: var(--accent);
+  border: 2px solid var(--faceplate);
+  box-shadow: 0 1px 4px rgba(0, 0, 0, 0.4);
+  transition: transform 140ms ease;
+}
+
+input[type="range"].retro-range::-webkit-slider-thumb:hover {
+  transform: scale(1.15);
+}
+
+input[type="range"].retro-range::-moz-range-track {
+  height: 4px;
+  border-radius: 999px;
+  background: var(--border-strong);
+}
+
+input[type="range"].retro-range::-moz-range-thumb {
+  width: 14px;
+  height: 14px;
+  border-radius: 999px;
+  background: var(--accent);
+  border: 2px solid var(--faceplate);
+  box-shadow: 0 1px 4px rgba(0, 0, 0, 0.4);
+}
+
+/* Custom subtle scrollbars */
+.retro-scroll::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+
+.retro-scroll::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+.retro-scroll::-webkit-scrollbar-thumb {
+  background: var(--border-strong);
+  border-radius: 999px;
+}
+
+.voice-pulse-ring {
+  animation: voicePulseRing 1.6s cubic-bezier(0.22, 1, 0.36, 1) infinite;
+}
+
+.voice-pulse-delay {
+  animation-delay: 0.55s;
+}
+
+@keyframes voicePulseRing {
+  0% {
+    transform: scale(0.86);
+    opacity: 0.9;
+  }
+  100% {
+    transform: scale(1.55);
+    opacity: 0;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .vinyl-spin,
+  .tape-spin,
+  .voice-pulse-ring,
+  .subtitle-marquee-track {
+    animation: none;
+  }
+}
+
+.subtitle-marquee-mask {
+  mask-image: linear-gradient(to right, transparent 0%, black 4%, black 96%, transparent 100%);
+  -webkit-mask-image: linear-gradient(to right, transparent 0%, black 4%, black 96%, transparent 100%);
+}
+
+.retro-vfd-glass {
+  background-image:
+    repeating-linear-gradient(
+      0deg,
+      rgba(255, 255, 255, 0.03) 0px,
+      rgba(255, 255, 255, 0.03) 1px,
+      transparent 1px,
+      transparent 3px
+    ),
+    radial-gradient(ellipse at 50% 0%, rgba(255, 200, 90, 0.09), transparent 72%);
+  box-shadow: inset 0 2px 10px rgba(0, 0, 0, 0.65), inset 0 -1px 0 rgba(255, 255, 255, 0.06);
+}
+
+.retro-vfd-amber {
+  text-shadow: 0 0 8px color-mix(in srgb, var(--accent) 55%, transparent);
+}
+
+.retro-vfd-live {
+  text-shadow: 0 0 9px color-mix(in srgb, var(--stereo) 65%, transparent);
+}
+
+.retro-screw {
+  background: radial-gradient(circle at 35% 35%, rgba(255, 255, 255, 0.35), rgba(0, 0, 0, 0.65) 75%);
+  box-shadow: inset 0 1px 1px rgba(0, 0, 0, 0.7), 0 1px 0 rgba(255, 255, 255, 0.08);
+}
+
+.subtitle-marquee-track {
+  display: inline-flex;
+  min-width: max-content;
+  animation: subtitleMarquee 26s linear infinite;
+}
+
+.subtitle-marquee-mask:hover .subtitle-marquee-track {
+  animation-play-state: paused;
+}
+
+@keyframes subtitleMarquee {
+  0% {
+    transform: translateX(0%);
+  }
+  100% {
+    transform: translateX(-50%);
+  }
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
