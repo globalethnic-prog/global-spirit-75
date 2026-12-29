@@ -18,6 +18,7 @@ import {
   Download,
   FolderOpen,
   X,
+  Repeat1,
 } from "lucide-react";
 import type { FavoriteCategory, RadioBand, RecordingEntry, SkinId, Station } from "../types/radio";
 import {
@@ -83,6 +84,8 @@ interface ReceiverDeckProps {
   onDownloadLastRecording?: (rec: RecordingEntry) => void;
   onOpenRecordingsArchive?: () => void;
   onDismissLastRecording?: () => void;
+  perSongEnabled?: boolean;
+  onTogglePerSong?: () => void;
   lang?: AppLang;
 }
 
@@ -130,6 +133,8 @@ export const ReceiverDeck: React.FC<ReceiverDeckProps> = ({
   onDownloadLastRecording,
   onOpenRecordingsArchive,
   onDismissLastRecording,
+  perSongEnabled = false,
+  onTogglePerSong,
   lang = "el",
 }) => {
   const isEn = lang === "en";
@@ -558,6 +563,28 @@ export const ReceiverDeck: React.FC<ReceiverDeckProps> = ({
                 <Sliders className="w-4 h-4" />
                 <span className="hidden sm:inline">EQ</span>
               </button>
+
+              {/* 1 Song Per Station Toggle */}
+              {onTogglePerSong && (
+                <button
+                  type="button"
+                  onClick={onTogglePerSong}
+                  aria-pressed={perSongEnabled}
+                  className={`h-10 px-3 rounded-lg border flex items-center gap-1.5 text-xs transition-colors whitespace-nowrap shrink-0 cursor-pointer ${
+                    perSongEnabled
+                      ? "bg-[var(--accent)] text-[var(--accent-ink)] border-transparent font-semibold shadow-sm"
+                      : "bg-[var(--surface)] text-[var(--ink-muted)] border-[var(--border)] hover:text-[var(--ink)] hover:bg-[var(--surface-hover)]"
+                  }`}
+                  title={
+                    isEn
+                      ? "Switch station after each song (On / Off)"
+                      : "Αλλαγή σταθμού μετά από κάθε τραγούδι (Ενεργό / Ανενεργό)"
+                  }
+                >
+                  <Repeat1 className="w-4 h-4" />
+                  <span>{isEn ? "1 Song" : "1 Τραγούδι"}</span>
+                </button>
+              )}
 
               {/* Volume Control */}
               <div className="flex items-center gap-2 pl-1 w-28 sm:w-32">

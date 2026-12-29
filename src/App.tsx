@@ -248,6 +248,9 @@ export default function App() {
   const [schedulerEnabled, setSchedulerEnabled] = useState<boolean>(() =>
     readStorage<boolean>("kyma78_scheduler_enabled", false)
   );
+  const [perSongEnabled, setPerSongEnabled] = useState<boolean>(() =>
+    readStorage<boolean>("gs75_per_song_enabled", false)
+  );
   const [instantRotation, setInstantRotation] = useState<InstantRotationConfig>({
     active: false,
     label: "",
@@ -631,7 +634,8 @@ export default function App() {
   }, [schedulerEnabled, instantRotation.active, activeBlockId, programBlocks]);
 
   const isTrackSwitchActive = Boolean(
-    (instantRotation.active && instantRotation.switchMode === "track") ||
+    perSongEnabled ||
+      (instantRotation.active && instantRotation.switchMode === "track") ||
       (activeScheduleBlock &&
         (activeScheduleBlock.switchOnTrackEnd || activeScheduleBlock.rotateEveryMin === -1))
   );
@@ -2384,9 +2388,11 @@ export default function App() {
           },
           true
         );
+      } else if (perSongEnabled) {
+        handleNext();
       }
     };
-  }, [instantRotation, activeScheduleBlock, fetchAndPlayFromRotation]);
+  }, [instantRotation, activeScheduleBlock, perSongEnabled, fetchAndPlayFromRotation, handleNext]);
 
   // Background pre-prober: always keep the next fresh station queued in RAM so DJ cuts happen in 0ms
   useEffect(() => {
@@ -2528,6 +2534,67 @@ export default function App() {
     });
   }, [currentStation, nowPlayingTitle, showToast]);
 
+  const handleTogglePerSong = useCallback(() => {
+    const currentlyActive = Boolean(
+      perSongEnabled ||
+        (instantRotation.active && instantRotation.switchMode === "track") ||
+        (activeScheduleBlock &&
+          (activeScheduleBlock.switchOnTrackEnd || activeScheduleBlock.rotateEveryMin === -1))
+    );
+
+    if (currentlyActive) {
+      setPerSongEnabled(false);
+      localStorage.setItem("gs75_per_song_enabled", JSON.stringify(false));
+      if (instantRotation.active && instantRotation.switchMode === "track") {
+        setInstantRotation((prev) => ({ ...prev, active: false }));
+      }
+      if (
+        activeScheduleBlock &&
+        (activeScheduleBlock.switchOnTrackEnd || activeScheduleBlock.rotateEveryMin === -1)
+      ) {
+        setSchedulerEnabled(false);
+        setActiveBlockId(null);
+      }
+      setTrackSwitchStatus(null);
+      setNextSwitchSeconds(null);
+      showToast(
+        uiLangRef.current === "en"
+          ? "Per-song station switching disabled."
+          : "Η αλλαγή σταθμού ανά τραγούδι απενεργοποιήθηκε."
+      );
+      return;
+    }
+
+    setPerSongEnabled(true);
+    localStorage.setItem("gs75_per_song_enabled", JSON.stringify(true));
+    if (instantRotation.active && instantRotation.switchMode !== "track") {
+      setInstantRotation((prev) => ({ ...prev, switchMode: "track", intervalMin: 4 }));
+    }
+    setNextSwitchSeconds(null);
+    if (currentStation) {
+      trackDetectorRef.current = createTrackDetectorState(
+        currentStation.id,
+        Date.now(),
+        nowPlayingTitle,
+        currentStation.name
+      );
+    }
+    setTrackSwitchStatus(nowPlayingTitle ? "tracking" : "listening");
+    showToast(
+      uiLangRef.current === "en"
+        ? "1 Song mode ON — switches station when this song ends!"
+        : "Ενεργό: 1 τραγούδι ανά σταθμό (αλλαγή μόλις τελειώσει)!"
+    );
+  }, [
+    perSongEnabled,
+    instantRotation.active,
+    instantRotation.switchMode,
+    activeScheduleBlock,
+    currentStation,
+    nowPlayingTitle,
+    showToast,
+  ]);
+
   const handleSkipRotationNow = useCallback(() => {
     if (instantRotation.active) {
       if (instantRotation.switchMode !== "track") {
@@ -2600,6 +2667,10 @@ export default function App() {
             );
             return activeBlock.rotateEveryMin * 60;
           }
+          if (perSongEnabled && isTrackSwitchActive) {
+            triggerSongEndAdvanceRef.current?.();
+            return null;
+          }
           return null;
         }
         return prev - 1;
@@ -2616,6 +2687,7 @@ export default function App() {
     isTrackSwitchActive,
     trackSwitchStatus,
     activeScheduleBlock,
+    perSongEnabled,
   ]);
 
   // Daily Timed Schedule Watcher (runs every 10s when schedulerEnabled && !instantRotation.active)
@@ -2698,8 +2770,11 @@ export default function App() {
         return uiLang === "en" ? `Schedule: ${title}${modeTxt}` : `Πρόγραμμα: ${title}${modeTxt}`;
       }
     }
+    if (perSongEnabled) {
+      return uiLang === "en" ? "Auto-Switch · 1 Song / Station" : "Αυτόματη εναλλαγή · 1 Τραγούδι / Σταθμό";
+    }
     return null;
-  }, [instantRotation, schedulerEnabled, activeBlockId, programBlocks, nextSwitchSeconds, uiLang]);
+  }, [instantRotation, schedulerEnabled, activeBlockId, programBlocks, nextSwitchSeconds, perSongEnabled, uiLang]);
 
   // Filtered favorites list
   const favoriteList = useMemo(() => {
@@ -3268,6 +3343,8 @@ export default function App() {
             setLastSavedRecording(null);
           }}
           onDismissLastRecording={() => setLastSavedRecording(null)}
+          perSongEnabled={isTrackSwitchActive}
+          onTogglePerSong={handleTogglePerSong}
         />
         </div>
 
